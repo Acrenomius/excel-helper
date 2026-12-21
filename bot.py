@@ -14,8 +14,11 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from docx import Document
 from pypdf import PdfReader
 
-load_dotenv()
-
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
     raise ValueError("BOT_TOKEN .env faylida bo'lishi shart!")
