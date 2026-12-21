@@ -5,7 +5,6 @@ import threading
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from io import BytesIO
 
-from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import Message, BufferedInputFile
@@ -19,6 +18,7 @@ try:
     load_dotenv()
 except ImportError:
     pass
+
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
     raise ValueError("BOT_TOKEN .env faylida bo'lishi shart!")
