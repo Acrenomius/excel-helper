@@ -231,6 +231,16 @@ async def main() -> None:
     logging.info("Doc & Excel Bot ishga tushdi...")
     await dp.start_polling(bot)
 
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is running!")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
